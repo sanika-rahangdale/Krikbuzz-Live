@@ -1,0 +1,1243 @@
+
+/* =================================
+   1. GLOBAL
+================================= */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  min-height: 100%;
+}
+
+body {
+  min-width: 320px;
+  font-family: Arial, sans-serif;
+  color: #ffffff;
+  background: #080f1e;
+  overflow-x: hidden;
+}
+
+/* =================================
+   2. MAIN APP
+================================= */
+
+.app {
+  width: 100%;
+  min-height: 100vh;
+  padding: clamp(12px, 2vw, 28px);
+  background:
+    radial-gradient(
+      ellipse at 50% 50%,
+      #12376b 0%,
+      #08172f 55%,
+      #080f1e 100%
+    );
+}
+
+/* =================================
+   3. HEADER
+================================= */
+
+.header {
+  width: 100%;
+  min-height: 105px;
+  padding: 12px 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: linear-gradient(
+    110deg,
+    #08172f,
+    #102b58,
+    #08172f
+  );
+  border: 1px solid #1d4ed8;
+  border-radius: 16px;
+  box-shadow: 0 8px 30px #0008;
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.user-box {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #e2e8f0;
+  font-size: 13px;
+}
+
+.logout-btn {
+  border: 1px solid #475569;
+  background: #142642;
+  color: #f8fafc;
+  padding: 8px 13px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+/* =================================
+   4. LOGO
+================================= */
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.brand-icon {
+  width: 65px;
+  height: 72px;
+  flex-shrink: 0;
+}
+
+.brand-name > span {
+  font-size: 26px;
+  font-weight: 900;
+  letter-spacing: -1px;
+  color: #ffffff;
+  font-style: italic;
+}
+
+.brand-name > span span {
+  color: #facc15;
+}
+
+.brand-name small {
+  display: block;
+  color: #38bdf8;
+  letter-spacing: 3px;
+  font-size: 10px;
+  font-weight: bold;
+  margin-top: 4px;
+}
+
+/* =================================
+   5. LIVE BADGE
+================================= */
+
+.live {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #dc2626;
+  color: white;
+  padding: 10px 19px;
+  border-radius: 30px;
+  font-size: 13px;
+  font-weight: bold;
+  box-shadow: 0 0 18px #dc262655;
+}
+
+.live-dot {
+  width: 8px;
+  height: 8px;
+  background: white;
+  border-radius: 50%;
+  animation: liveBlink 1.2s infinite;
+}
+
+@keyframes liveBlink {
+  50% {
+    opacity: 0.25;
+  }
+}
+
+/* =================================
+   6. MAIN SCORE CARD
+================================= */
+
+.score-card {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  width: 100%;
+  max-width: 1500px;
+  min-height: 510px;
+  margin: 45px auto 30px;
+  padding: 35px clamp(18px, 4vw, 55px);
+  border: 2px solid #168bff;
+  border-radius: 25px;
+  background:
+    radial-gradient(
+      ellipse at 50% 55%,
+      #17477e 0%,
+      #0b2850 45%,
+      #07162e 100%
+    );
+  box-shadow:
+    0 0 25px #168bff55,
+    inset 0 0 40px #0c4a8a44;
+}
+
+.score-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(
+      180deg,
+      transparent 40%,
+      #38bdf822 65%,
+      #071326 100%
+    ),
+    repeating-linear-gradient(
+      120deg,
+      transparent 0 100px,
+      #38bdf808 101px 103px
+    );
+  pointer-events: none;
+}
+
+.stadium-light {
+  position: absolute;
+  top: 75px;
+  width: 100px;
+  height: 130px;
+  z-index: -1;
+  background:
+    radial-gradient(
+      ellipse,
+      #ffffff55,
+      #38bdf833 30%,
+      transparent 70%
+    );
+  filter: blur(12px);
+  pointer-events: none;
+}
+
+.left-light {
+  left: -35px;
+}
+
+.right-light {
+  right: -35px;
+}
+
+/* =================================
+   7. MATCH TITLE
+================================= */
+
+.match-label {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 18px;
+  color: #ffffff;
+  font-size: clamp(19px, 2vw, 26px);
+  font-weight: 900;
+  margin-bottom: 45px;
+}
+
+.match-label span {
+  width: clamp(35px, 8vw, 100px);
+  height: 3px;
+  background: #facc15;
+  box-shadow: 0 0 10px #facc15;
+}
+
+/* =================================
+   8. MATCH DISPLAY
+================================= */
+
+.match-display {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(12px, 3vw, 35px);
+  width: 100%;
+  margin: 0 auto 35px;
+}
+
+/* =================================
+   9. TEAM PANELS
+================================= */
+
+.team-panel {
+  min-width: 0;
+  min-height: 115px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  padding: 18px;
+  background: linear-gradient(
+    110deg,
+    #071326,
+    #102b58
+  );
+  border: 1px solid #168bff;
+  border-radius: 16px;
+  box-shadow: 0 0 18px #168bff22;
+}
+
+.team-panel h2 {
+  color: #ffffff;
+  font-size: clamp(18px, 2.5vw, 34px);
+  font-weight: 900;
+  letter-spacing: 1px;
+  text-align: center;
+}
+
+.team-emblem {
+  width: 75px;
+  height: 75px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  color: #facc15;
+  font-size: 19px;
+  font-weight: 900;
+  border: 3px solid #facc15;
+  background: radial-gradient(
+    circle,
+    #173b70,
+    #071326
+  );
+  box-shadow:
+    0 0 15px #facc1544,
+    inset 0 0 12px #38bdf833;
+}
+
+.india {
+  border-left: 4px solid #facc15;
+}
+
+.australia {
+  border-right: 4px solid #facc15;
+}
+
+/* =================================
+   10. CENTER SCORE
+================================= */
+
+.match-center {
+  min-width: 200px;
+  text-align: center;
+}
+
+.versus {
+  color: #facc15;
+  font-size: clamp(28px, 4vw, 45px);
+  font-weight: 900;
+  margin-bottom: 12px;
+  text-shadow: 0 0 20px #facc1566;
+}
+
+.main-score {
+  text-align: center;
+}
+
+.main-score h1 {
+  color: #ffffff;
+  font-size: clamp(65px, 8vw, 100px);
+  font-weight: 900;
+  line-height: 1;
+  text-shadow:
+    0 0 20px #38bdf866,
+    0 0 40px #168bff33;
+}
+
+.main-score p {
+  color: #38bdf8;
+  font-size: clamp(17px, 2vw, 23px);
+  margin-top: 10px;
+}
+
+.main-score strong {
+  color: #38bdf8;
+}
+
+/* =================================
+   11. STATISTICS
+================================= */
+
+.stats {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  width: 100%;
+}
+
+.stat {
+  min-width: 0;
+  text-align: center;
+  padding: 22px 12px;
+  background: #071326;
+  border: 1px solid #facc15;
+  border-radius: 16px;
+  box-shadow: 0 5px 20px #0005;
+  transition: 0.25s ease;
+}
+
+.stat:hover {
+  transform: translateY(-4px);
+  border-color: #38bdf8;
+  box-shadow: 0 0 18px #38bdf844;
+}
+
+.stat-icon {
+  font-size: 30px;
+  color: #facc15;
+  margin-bottom: 8px;
+}
+
+.stat h3 {
+  font-size: 15px;
+  color: #facc15;
+  margin-bottom: 10px;
+}
+
+.stat p {
+  font-size: 30px;
+  font-weight: 900;
+  color: #ffffff;
+}
+
+/* =================================
+   12. FOOTER
+================================= */
+
+.footer {
+  width: 100%;
+  text-align: center;
+  color: #64748b;
+  font-size: 11px;
+  letter-spacing: 4px;
+  margin: 35px 0 10px;
+}
+
+/* =================================
+   13. FEATURE SECTIONS
+================================= */
+
+.feature-section {
+  width: min(1500px, 100%);
+  margin: 55px auto 0;
+}
+
+.section-heading {
+  text-align: center;
+  margin-bottom: 25px;
+}
+
+.section-kicker {
+  color: #facc15;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.section-heading h2 {
+  color: #f8fafc;
+  font-size: clamp(25px, 4vw, 36px);
+  margin: 9px 0;
+}
+
+.section-heading p,
+.muted-text {
+  color: #94a3b8;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+/* =================================
+   14. AUTH / PREDICTION / LEADERBOARD
+================================= */
+
+.auth-card,
+.prediction-card,
+.leaderboard-card {
+  background: linear-gradient(145deg, #10213b, #09172b);
+  border: 1px solid #263d5d;
+  border-radius: 16px;
+  padding: 25px;
+  color: #f8fafc;
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.18);
+}
+
+.auth-card {
+  width: min(460px, 100%);
+  margin: 0 auto;
+}
+
+.auth-card h3,
+.prediction-card h3 {
+  margin: 8px 0;
+  font-size: 21px;
+}
+
+.feature-form {
+  display: grid;
+  gap: 16px;
+  margin-top: 20px;
+}
+
+.feature-form label {
+  display: grid;
+  gap: 8px;
+  color: #cbd5e1;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.feature-form input {
+  width: 100%;
+  box-sizing: border-box;
+  background: #071326;
+  border: 1px solid #344b6b;
+  border-radius: 9px;
+  padding: 12px 13px;
+  color: white;
+  font-size: 14px;
+  outline: none;
+}
+
+.feature-form input:focus {
+  border-color: #facc15;
+  box-shadow: 0 0 0 2px rgba(250, 204, 21, 0.12);
+}
+
+.feature-form button {
+  border: 0;
+  border-radius: 9px;
+  padding: 13px;
+  background: #facc15;
+  color: #101827;
+  font-weight: 900;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.feature-form button:hover {
+  background: #fde047;
+  transform: translateY(-1px);
+}
+
+.feature-form button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.switch-auth {
+  display: block;
+  margin: 18px auto 0;
+  border: 0;
+  background: transparent;
+  color: #facc15;
+  cursor: pointer;
+  font-size: 13px;
+}
+
+.form-message {
+  margin-top: 14px;
+  color: #facc15;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.prediction-grid {
+  display: grid;
+  grid-template-columns: minmax(280px, 0.8fr) minmax(0, 1.2fr);
+  gap: 22px;
+  align-items: start;
+}
+
+.card-topline {
+  color: #facc15;
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 1.5px;
+  margin-bottom: 15px;
+}
+
+.mini-live-dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #ef4444;
+  margin-right: 7px;
+  box-shadow: 0 0 9px #ef4444;
+}
+
+.points-note {
+  color: #94a3b8;
+  font-size: 12px;
+  line-height: 1.5;
+  margin-top: 16px;
+}
+
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  margin-top: 18px;
+}
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 440px;
+  text-align: left;
+}
+
+.data-table th {
+  color: #94a3b8;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.7px;
+  padding: 12px 10px;
+  border-bottom: 1px solid #344b6b;
+}
+
+.data-table td {
+  color: #e2e8f0;
+  font-size: 13px;
+  padding: 13px 10px;
+  border-bottom: 1px solid rgba(71, 85, 105, 0.35);
+}
+
+.status-pill {
+  display: inline-block;
+  padding: 5px 8px;
+  border-radius: 20px;
+  font-size: 10px;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.status-pill.pending {
+  color: #facc15;
+  background: rgba(250, 204, 21, 0.12);
+}
+
+.status-pill.settled {
+  color: #4ade80;
+  background: rgba(74, 222, 128, 0.12);
+}
+
+.leaderboard-section {
+  margin-bottom: 45px;
+}
+
+.points-value {
+  color: #facc15 !important;
+  font-weight: 900;
+}
+
+.error-message {
+  text-align: center;
+  color: #f87171;
+  margin-top: 20px;
+}
+
+/* =================================
+   15. AUTHENTICATION PAGE
+================================= */
+
+.auth-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background:
+    radial-gradient(circle at top, #15345c, transparent 55%),
+    #071326;
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 420px;
+  padding: 38px;
+  border: 1px solid rgba(250, 204, 21, 0.35);
+  border-radius: 18px;
+  background: #0d1e36;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+  text-align: center;
+}
+
+.auth-card h1 {
+  color: #facc15;
+  font-size: 30px;
+  font-weight: 900;
+  letter-spacing: 2px;
+  margin-bottom: 8px;
+}
+
+.auth-card > p {
+  color: #a9bad0;
+  margin-bottom: 25px;
+}
+
+.auth-card input {
+  width: 100%;
+  padding: 14px;
+  margin-bottom: 16px;
+  border: 1px solid #29415f;
+  border-radius: 9px;
+  background: #071326;
+  color: white;
+  font-size: 15px;
+  outline: none;
+}
+
+.auth-card input:focus {
+  border-color: #facc15;
+}
+
+.auth-card button {
+  width: 100%;
+  padding: 14px;
+  border: none;
+  border-radius: 9px;
+  background: #facc15;
+  color: #071326;
+  font-size: 15px;
+  font-weight: 900;
+  cursor: pointer;
+}
+
+.auth-card button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.auth-card .auth-error {
+  color: #f87171;
+  font-size: 14px;
+  margin: 0 0 15px;
+}
+
+.auth-card .auth-switch {
+  color: #a9bad0;
+  font-size: 14px;
+  margin-top: 22px;
+  margin-bottom: 0;
+}
+
+.auth-switch span {
+  color: #facc15;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* =================================
+   16. MODERN KRIKBUZZ LIVE CHAT
+================================= */
+
+.chat-section {
+  width: 100%;
+  margin: 55px auto 0;
+}
+
+.chat-card {
+  width: 100%;
+  max-width: 1050px;
+  margin: 0 auto;
+  padding: 24px;
+  background: linear-gradient(145deg, #10213b, #09172b);
+  border: 1px solid #294568;
+  border-radius: 20px;
+  color: #f8fafc;
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.25);
+}
+
+.chat-card-topline {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #facc15;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 1.2px;
+  margin-bottom: 20px;
+}
+
+.chat-messages {
+  height: 360px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 16px;
+  padding: 20px;
+  background: #061226;
+  border: 1px solid #263d5d;
+  border-radius: 15px;
+  scroll-behavior: smooth;
+}
+
+.chat-messages::-webkit-scrollbar {
+  width: 6px;
+}
+
+.chat-messages::-webkit-scrollbar-thumb {
+  background: #345477;
+  border-radius: 10px;
+}
+
+.chat-empty {
+  margin: auto;
+  text-align: center;
+  color: #94a3b8;
+}
+
+/* Message alignment */
+
+.chat-message-row {
+  display: flex;
+  width: 100%;
+  min-width: 0;
+}
+
+.other-message-row {
+  justify-content: flex-start;
+}
+
+.own-message-row {
+  justify-content: flex-end;
+}
+
+/* Message bubbles */
+
+.chat-message {
+  width: fit-content;
+  max-width: min(75%, 520px);
+  min-width: 0;
+  padding: 11px 15px;
+  background: #142b4b;
+  border: 1px solid #294568;
+  border-radius: 5px 16px 16px 16px;
+  overflow-wrap: anywhere;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.own-message-row .chat-message {
+  background: linear-gradient(135deg, #174477, #15345c);
+  border: 1px solid rgba(250, 204, 21, 0.45);
+  border-radius: 16px 5px 16px 16px;
+}
+
+.chat-message-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 18px;
+  margin-bottom: 6px;
+}
+
+.chat-message-meta strong {
+  color: #facc15;
+  font-size: 12px;
+}
+
+.chat-message-meta time {
+  color: #94a3b8;
+  font-size: 10px;
+  white-space: nowrap;
+}
+
+.chat-message p {
+  margin: 0;
+  color: #f8fafc;
+  font-size: 14px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+/* Chat input */
+
+.chat-form {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.chat-form input {
+  flex: 1;
+  min-width: 0;
+  height: 54px;
+  padding: 0 17px;
+  background: #061226 !important;
+  border: 1px solid #344b6b !important;
+  border-radius: 12px;
+  color: #ffffff !important;
+  font-size: 15px;
+  outline: none;
+}
+
+.chat-form input:focus {
+  border-color: #facc15 !important;
+  box-shadow: 0 0 0 3px rgba(250, 204, 21, 0.1);
+}
+
+.chat-form input::placeholder {
+  color: #8293aa;
+}
+
+.chat-form button {
+  min-width: 115px;
+  height: 54px;
+  padding: 0 22px;
+  border: none;
+  border-radius: 12px;
+  background: #facc15 !important;
+  color: #08172f !important;
+  font-size: 14px;
+  font-weight: 900;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.chat-form button:hover {
+  background: #fde047 !important;
+  transform: translateY(-2px);
+}
+
+.chat-form button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.chat-card > .points-note {
+  text-align: center;
+  margin-top: 16px;
+}
+
+/* =================================
+   17. AI MATCH ASSISTANT
+================================= */
+
+.ai-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.ai-card {
+  background: #0d1b33;
+  border: 1px solid rgba(250, 204, 21, 0.22);
+  border-radius: 18px;
+  padding: 24px;
+  color: #f8fafc;
+}
+
+.ai-card h3 {
+  margin: 14px 0 10px;
+}
+
+.ai-response {
+  white-space: pre-line;
+  margin-top: 18px;
+  padding: 15px;
+  border-left: 3px solid #facc15;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.06);
+  line-height: 1.6;
+}
+
+.ai-card button {
+  margin-top: 14px;
+  padding: 13px 24px;
+  background: #facc15;
+  color: #071426;
+  border: none;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.25s ease;
+}
+
+.ai-card button:hover {
+  background: #eab308;
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(250, 204, 21, 0.2);
+}
+
+/* =================================
+   18. TABLET RESPONSIVE
+================================= */
+
+@media (max-width: 900px) {
+  .app {
+    padding: 15px;
+  }
+
+  .header {
+    padding: 10px 18px;
+  }
+
+  .score-card {
+    min-height: auto;
+    margin-top: 30px;
+  }
+
+  .match-display {
+    gap: 12px;
+  }
+
+  .team-panel {
+    gap: 10px;
+    padding: 12px;
+  }
+
+  .team-emblem {
+    width: 58px;
+    height: 58px;
+    font-size: 15px;
+  }
+
+  .match-center {
+    min-width: 150px;
+  }
+
+  .prediction-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .header-right {
+    gap: 9px;
+  }
+
+  .user-box {
+    gap: 7px;
+    font-size: 11px;
+  }
+}
+
+/* =================================
+   19. MOBILE RESPONSIVE
+================================= */
+
+@media (max-width: 600px) {
+  .app {
+    padding: 10px;
+  }
+
+  .header {
+    min-height: 80px;
+    padding: 8px 12px;
+    border-radius: 12px;
+  }
+
+  .brand-icon {
+    width: 48px;
+    height: 55px;
+  }
+
+  .brand-name > span {
+    font-size: 19px;
+  }
+
+  .brand-name small {
+    font-size: 8px;
+    letter-spacing: 2px;
+  }
+
+  .live {
+    padding: 8px 12px;
+    font-size: 11px;
+  }
+
+  .score-card {
+    min-height: auto;
+    margin-top: 22px;
+    padding: 22px 12px;
+    border-radius: 17px;
+  }
+
+  .match-label {
+    gap: 10px;
+    margin-bottom: 28px;
+  }
+
+  .match-display {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .team-panel {
+    min-height: 75px;
+    justify-content: center;
+    padding: 10px;
+  }
+
+  .team-panel h2 {
+    font-size: 20px;
+  }
+
+  .team-emblem {
+    width: 48px;
+    height: 48px;
+    font-size: 13px;
+  }
+
+  .india {
+    border-left-width: 3px;
+  }
+
+  .australia {
+    border-right-width: 3px;
+  }
+
+  .match-center {
+    grid-row: 2;
+    min-width: 0;
+  }
+
+  .match-display .india {
+    grid-row: 1;
+  }
+
+  .match-display .australia {
+    grid-row: 3;
+  }
+
+  .versus {
+    font-size: 25px;
+    margin-bottom: 8px;
+  }
+
+  .main-score h1 {
+    font-size: 65px;
+  }
+
+  .main-score p {
+    font-size: 18px;
+  }
+
+  .stats {
+    gap: 7px;
+  }
+
+  .stat {
+    padding: 14px 5px;
+    border-radius: 10px;
+  }
+
+  .stat-icon {
+    font-size: 21px;
+  }
+
+  .stat h3 {
+    font-size: 10px;
+  }
+
+  .stat p {
+    font-size: 20px;
+  }
+
+  .footer {
+    font-size: 9px;
+    letter-spacing: 2px;
+  }
+
+  .auth-card,
+  .prediction-card,
+  .leaderboard-card {
+    padding: 18px 14px;
+  }
+
+  .header-right {
+    flex-direction: column;
+    align-items: flex-end;
+  }
+
+  .user-box {
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+
+  .feature-section {
+    margin-top: 38px;
+  }
+
+  .chat-card {
+    padding: 14px;
+  }
+
+  .chat-messages {
+    height: 320px;
+    padding: 12px;
+    gap: 13px;
+  }
+
+  .chat-message {
+    max-width: 90%;
+    min-width: 0;
+    padding: 11px 13px;
+  }
+
+  .chat-form {
+    gap: 8px;
+  }
+
+  .chat-form button {
+    min-width: 75px;
+    padding: 0 12px;
+  }
+
+  .ai-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .ai-card {
+    padding: 18px;
+  }
+}
+
+/* =================================
+   20. VERY SMALL MOBILE
+================================= */
+
+@media (max-width: 360px) {
+  .brand-icon {
+    width: 40px;
+    height: 48px;
+  }
+
+  .brand-name > span {
+    font-size: 16px;
+  }
+
+  .team-panel h2 {
+    font-size: 17px;
+  }
+
+  .stats {
+    grid-template-columns: 1fr;
+  }
+
+  .chat-message-meta {
+    gap: 8px;
+  }
+
+  .chat-message-meta time {
+    font-size: 9px;
+  }
+}
