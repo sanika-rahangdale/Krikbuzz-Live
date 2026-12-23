@@ -3,9 +3,9 @@
 import { useCallback, useEffect, useState } from "react";
 import "./App.css";
 
-const MATCH_ID = "6b28d1d9697eebc713b82f82";
-const API_URL = "http://localhost:5000";
-const WS_URL = "ws://localhost:5000";
+const MATCH_ID = "demo";
+const API_URL = import.meta.env.VITE_API_URL || "http://localhost:5000";
+const WS_URL = API_URL.replace(/^http/, "ws");
 
 function KrikbuzzLogo() {
   return (
