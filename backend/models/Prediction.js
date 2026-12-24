@@ -35,18 +35,26 @@ const predictionSchema = new mongoose.Schema(
             min: 0
         },
 
+        // New bucket prediction system
+        bucket: {
+            type: String,
+            enum: ["0-5", "6-10", "11+"],
+            default: null
+        },
+
+        // Legacy prediction fields retained for compatibility
         predictedRuns: {
             type: Number,
-            required: true,
             min: 0,
-            max: 36
+            max: 36,
+            default: null
         },
 
         predictedWickets: {
             type: Number,
-            required: true,
             min: 0,
-            max: 10
+            max: 10,
+            default: null
         },
 
         actualRuns: {

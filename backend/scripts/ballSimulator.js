@@ -81,8 +81,29 @@ const generateBall = async () => {
             seq: { $gt: cycleStartSeq }
         });
 
+        // Complete innings and settle its final over.
         if (inningsBallCount >= MAX_BALLS) {
             const completedInnings = match.currentInnings;
+
+            const settlement = await settleCompletedPredictions(
+                match._id,
+                completedInnings,
+                MAX_OVERS,
+                lastSeq + 1,
+                cycleStartSeq
+            );
+
+            // Do not change innings if settlement fails.
+            if (!settlement?.success) {
+                throw new Error(
+                    "Final prediction settlement failed. Retrying before innings transition."
+                );
+            }
+
+            console.log(
+                `Final innings settlement completed: ` +
+                `${settlement.settledCount} predictions`
+            );
 
             match.currentInnings =
                 completedInnings === 1 ? 2 : 1;
@@ -142,6 +163,7 @@ const generateBall = async () => {
             `Ball ${over}.${ball} | Runs: ${runs} | Seq: ${seq}`
         );
 
+        // Settle predictions when the next over starts.
         if (ball === 1 && over > 0) {
             const settlement = await settleCompletedPredictions(
                 match._id,
@@ -151,7 +173,12 @@ const generateBall = async () => {
                 cycleStartSeq
             );
 
-            if (settlement?.success) {
+            if (!settlement?.success) {
+                console.error(
+                    "Prediction settlement failed:",
+                    settlement?.message || "Unknown error"
+                );
+            } else {
                 console.log(
                     `Prediction settlement completed: ` +
                     `${settlement.settledCount} predictions`
@@ -195,6 +222,8 @@ const startSimulator = () => {
 startSimulator.generateBall = generateBall;
 
 module.exports = startSimulator;
+
+
 
 
 

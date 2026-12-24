@@ -10,14 +10,15 @@ const {
 
 const { protect } = require("../middleware/authMiddleware");
 
-// Submit prediction
+// Old API: Submit prediction
 router.post("/", protect, createPrediction);
 
-// Get logged-in user's predictions
+// Old API: Get logged-in user's predictions
 router.get("/my", protect, getMyPredictions);
 
-// Get leaderboard
+// Old API: Get leaderboard
 router.get("/leaderboard", protect, getLeaderboard);
 
 module.exports = router;
+
 
