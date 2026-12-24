@@ -26,7 +26,6 @@ const reserveNextSequence = async (match) => {
 
     const latestSeq = latestBall ? latestBall.seq : 0;
 
-    // Keep the counter ahead of existing ball history.
     await Match.updateOne(
         { _id: match._id },
         {
@@ -36,7 +35,6 @@ const reserveNextSequence = async (match) => {
         }
     );
 
-    // Atomically increment and retrieve the previous value.
     const updatedMatch = await Match.findOneAndUpdate(
         { _id: match._id },
         { $inc: { nextBallSeq: 1 } },
@@ -51,7 +49,9 @@ const reserveNextSequence = async (match) => {
 };
 
 const generateBall = async () => {
-    if (generatingBall) return;
+    if (generatingBall) {
+        return { busy: true };
+    }
 
     generatingBall = true;
 
@@ -61,8 +61,7 @@ const generateBall = async () => {
         });
 
         if (!match) {
-            console.log("Live demo match not found!");
-            return;
+            throw new Error("Live demo match not found");
         }
 
         if (match.status !== "live") {
@@ -75,7 +74,6 @@ const generateBall = async () => {
         }).sort({ seq: -1 });
 
         const lastSeq = lastMatchBall ? lastMatchBall.seq : 0;
-
         const cycleStartSeq = match.inningsStartSeq || 0;
 
         const inningsBallCount = await Ball.countDocuments({
@@ -83,7 +81,6 @@ const generateBall = async () => {
             seq: { $gt: cycleStartSeq }
         });
 
-        // Switch innings after 20 overs.
         if (inningsBallCount >= MAX_BALLS) {
             const completedInnings = match.currentInnings;
 
@@ -99,7 +96,7 @@ const generateBall = async () => {
                 `Innings ${match.currentInnings} started!`
             );
 
-            return;
+            return { inningsChanged: true };
         }
 
         const lastBall = await Ball.findOne({
@@ -107,7 +104,6 @@ const generateBall = async () => {
             seq: { $gt: cycleStartSeq }
         }).sort({ seq: -1 });
 
-        // Reserve a unique sequence.
         const seq = await reserveNextSequence(match);
 
         let over = 0;
@@ -146,7 +142,6 @@ const generateBall = async () => {
             `Ball ${over}.${ball} | Runs: ${runs} | Seq: ${seq}`
         );
 
-        // Settle completed over predictions.
         if (ball === 1 && over > 0) {
             const settlement = await settleCompletedPredictions(
                 match._id,
@@ -164,11 +159,17 @@ const generateBall = async () => {
             }
         }
 
+        return {
+            success: true,
+            ball: newBall
+        };
+
     } catch (error) {
-        console.error(
-            "Ball simulation error:",
-            error.message
-        );
+        console.error("Ball simulation error:", error.message);
+
+        return {
+            error: error.message
+        };
 
     } finally {
         generatingBall = false;
@@ -190,7 +191,11 @@ const startSimulator = () => {
     run();
 };
 
+// Reuse the same generator for the protected admin endpoint.
+startSimulator.generateBall = generateBall;
+
 module.exports = startSimulator;
+
 
 
 

@@ -3,6 +3,8 @@ const mongoose = require("mongoose");
 const Match = require("../models/Match");
 const Ball = require("../models/Ball");
 
+const simulator = require("../scripts/ballSimulator");
+
 // Find match using demo alias or MongoDB ObjectId
 const findMatchById = async (id) => {
     if (id === "demo") {
@@ -138,9 +140,61 @@ const getMatchById = async (req, res) => {
     }
 };
 
+// Admin-only manual ball simulation
+const simulateMatch = async (req, res) => {
+    try {
+        const match = await findMatchById(req.params.id);
+
+        if (!match) {
+            return res.status(404).json({
+                success: false,
+                message: "Match not found"
+            });
+        }
+
+        const result = await simulator.generateBall();
+
+        if (result?.busy) {
+            return res.status(409).json({
+                success: false,
+                message: "A ball is already being generated. Try again shortly."
+            });
+        }
+
+        if (result?.error) {
+            return res.status(500).json({
+                success: false,
+                message: result.error
+            });
+        }
+
+        if (result?.inningsChanged) {
+            return res.status(200).json({
+                success: true,
+                message: "Innings changed successfully."
+            });
+        }
+
+        return res.status(200).json({
+            success: true,
+            message: "Ball simulated successfully.",
+            ball: result.ball
+        });
+
+    } catch (error) {
+        console.error("Manual Simulation Error:", error.message);
+
+        return res.status(500).json({
+            success: false,
+            message: "Failed to simulate ball."
+        });
+    }
+};
+
 module.exports = {
     getMatches,
     getMatchById,
     getScoreboard,
-    findMatchById
+    findMatchById,
+    simulateMatch
 };
