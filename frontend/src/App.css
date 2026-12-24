@@ -1241,3 +1241,100 @@ body {
     font-size: 9px;
   }
 }
+
+
+/* =========================================
+   MOBILE RESPONSIVE - PREDICTION & LEADERBOARD
+========================================= */
+
+@media (max-width: 600px) {
+
+  /* Prediction section */
+  .prediction-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+    width: 100%;
+  }
+
+  .prediction-card {
+    width: 100%;
+    min-width: 0;
+    padding: 18px 14px;
+    overflow: hidden;
+  }
+
+  .prediction-card h3 {
+    font-size: 19px;
+  }
+
+  .prediction-card .feature-form {
+    width: 100%;
+  }
+
+  .prediction-card .feature-form label {
+    width: 100%;
+  }
+
+  .prediction-card .feature-form input,
+  .prediction-card .feature-form button {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  /* Prediction History table */
+  .prediction-card .table-wrap {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  /* Leaderboard card */
+  .leaderboard-card {
+    width: 100%;
+    min-width: 0;
+    padding: 18px 14px;
+    overflow: hidden;
+  }
+
+  /* Both tables */
+  .table-wrap {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .data-table {
+    min-width: 520px;
+    width: 100%;
+  }
+
+  .data-table th,
+  .data-table td {
+    white-space: nowrap;
+    padding: 12px 10px;
+    font-size: 13px;
+  }
+
+  .leaderboard-section {
+    width: 100%;
+    overflow: hidden;
+  }
+}
+
+@media (max-width: 360px) {
+  .prediction-card,
+  .leaderboard-card {
+    padding: 15px 12px;
+  }
+
+  .prediction-card h3 {
+    font-size: 17px;
+  }
+
+  .points-note {
+    font-size: 12px;
+    line-height: 1.5;
+  }
+}
