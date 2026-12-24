@@ -1,6 +1,8 @@
 
+
 const ChatMessage = require("../models/ChatMessage");
 const Match = require("../models/Match");
+const mongoose = require("mongoose");
 
 const {
     broadcastChatMessage
@@ -8,6 +10,21 @@ const {
 
 const moderateChatMessage = require("../services/chatModeration");
 const checkChatRateLimit = require("../services/chatRateLimiter");
+
+// Find match using demo alias or MongoDB ObjectId
+const findMatchById = async (matchId) => {
+    if (matchId === "demo") {
+        return await Match.findOne({
+            name: "Krikbuzz Live Demo Match"
+        });
+    }
+
+    if (!mongoose.Types.ObjectId.isValid(matchId)) {
+        return null;
+    }
+
+    return await Match.findById(matchId);
+};
 
 // Send a chat message with AI moderation
 const createChatMessage = async (req, res) => {
@@ -34,7 +51,8 @@ const createChatMessage = async (req, res) => {
             });
         }
 
-        const match = await Match.findById(matchId);
+        // Resolve demo alias to actual MongoDB match
+        const match = await findMatchById(matchId);
 
         if (!match) {
             return res.status(404).json({
@@ -43,10 +61,12 @@ const createChatMessage = async (req, res) => {
             });
         }
 
+        const actualMatchId = match._id;
+
         // Rate limit: 5 attempts per 10 seconds
         const allowed = checkChatRateLimit(
             req.user._id.toString(),
-            matchId.toString()
+            actualMatchId.toString()
         );
 
         if (!allowed) {
@@ -82,18 +102,18 @@ const createChatMessage = async (req, res) => {
             });
         }
 
-        // Save approved messages
+        // Save approved message with actual MongoDB ID
         const chatMessage = await ChatMessage.create({
-            match: matchId,
+            match: actualMatchId,
             user: req.user._id,
             name: req.user.name,
             message: cleanMessage,
             moderated: false
         });
 
-        // Broadcast approved message through WebSocket
+        // Broadcast to connected fans
         broadcastChatMessage(
-            matchId,
+            actualMatchId.toString(),
             chatMessage.toObject()
         );
 
@@ -118,7 +138,8 @@ const getChatMessages = async (req, res) => {
     try {
         const { matchId } = req.params;
 
-        const match = await Match.findById(matchId);
+        // Resolve demo alias
+        const match = await findMatchById(matchId);
 
         if (!match) {
             return res.status(404).json({
@@ -128,7 +149,7 @@ const getChatMessages = async (req, res) => {
         }
 
         const messages = await ChatMessage.find({
-            match: matchId
+            match: match._id
         })
             .sort({ createdAt: -1 })
             .limit(50)
@@ -155,6 +176,3 @@ module.exports = {
     createChatMessage,
     getChatMessages
 };
-
-
-
