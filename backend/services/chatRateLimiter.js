@@ -4,13 +4,12 @@ const messageAttempts = new Map();
 const checkChatRateLimit = (userId, matchId) => {
     const key = `${userId}_${matchId}`;
     const now = Date.now();
-
-    const tenSecondsAgo = now - 10000;
+    const windowMs = 10000;
 
     const attempts = messageAttempts.get(key) || [];
 
     const recentAttempts = attempts.filter(
-        (timestamp) => timestamp > tenSecondsAgo
+        (timestamp) => now - timestamp < windowMs
     );
 
     if (recentAttempts.length >= 5) {
@@ -25,3 +24,4 @@ const checkChatRateLimit = (userId, matchId) => {
 };
 
 module.exports = checkChatRateLimit;
+
