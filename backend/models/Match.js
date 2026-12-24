@@ -35,6 +35,12 @@ const matchSchema = new mongoose.Schema(
             default: 0
         },
 
+        // Next ball sequence number (atomic allocation)
+        nextBallSeq: {
+            type: Number,
+            default: 1
+        },
+
         totalOvers: {
             type: Number,
             default: 20

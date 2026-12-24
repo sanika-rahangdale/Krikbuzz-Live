@@ -9,12 +9,52 @@ const {
 } = require("../controllers/predictionController");
 
 let simulatorStarted = false;
+let generatingBall = false;
 
 const MAX_OVERS = 20;
 const BALLS_PER_OVER = 6;
 const MAX_BALLS = MAX_OVERS * BALLS_PER_OVER;
 
+// Synchronize and atomically reserve the next sequence.
+const reserveNextSequence = async (match) => {
+    const latestBall = await Ball.findOne({
+        match: match._id
+    })
+        .sort({ seq: -1 })
+        .select("seq")
+        .lean();
+
+    const latestSeq = latestBall ? latestBall.seq : 0;
+
+    // Keep the counter ahead of existing ball history.
+    await Match.updateOne(
+        { _id: match._id },
+        {
+            $max: {
+                nextBallSeq: latestSeq + 1
+            }
+        }
+    );
+
+    // Atomically increment and retrieve the previous value.
+    const updatedMatch = await Match.findOneAndUpdate(
+        { _id: match._id },
+        { $inc: { nextBallSeq: 1 } },
+        { returnDocument: "before" }
+    ).select("nextBallSeq");
+
+    if (!updatedMatch) {
+        throw new Error("Unable to reserve ball sequence");
+    }
+
+    return updatedMatch.nextBallSeq;
+};
+
 const generateBall = async () => {
+    if (generatingBall) return;
+
+    generatingBall = true;
+
     try {
         const match = await Match.findOne({
             name: "Krikbuzz Live Demo Match"
@@ -30,7 +70,6 @@ const generateBall = async () => {
             await match.save();
         }
 
-        // Latest ball in complete match history
         const lastMatchBall = await Ball.findOne({
             match: match._id
         }).sort({ seq: -1 });
@@ -39,13 +78,12 @@ const generateBall = async () => {
 
         const cycleStartSeq = match.inningsStartSeq || 0;
 
-        // Count balls only in the current innings cycle
         const inningsBallCount = await Ball.countDocuments({
             match: match._id,
             seq: { $gt: cycleStartSeq }
         });
 
-        // Switch innings after 20 overs
+        // Switch innings after 20 overs.
         if (inningsBallCount >= MAX_BALLS) {
             const completedInnings = match.currentInnings;
 
@@ -64,13 +102,13 @@ const generateBall = async () => {
             return;
         }
 
-        // Latest ball in current innings cycle
         const lastBall = await Ball.findOne({
             match: match._id,
             seq: { $gt: cycleStartSeq }
         }).sort({ seq: -1 });
 
-        const seq = lastSeq + 1;
+        // Reserve a unique sequence.
+        const seq = await reserveNextSequence(match);
 
         let over = 0;
         let ball = 1;
@@ -108,8 +146,7 @@ const generateBall = async () => {
             `Ball ${over}.${ball} | Runs: ${runs} | Seq: ${seq}`
         );
 
-        // Settle completed over predictions
-        // when the next over begins.
+        // Settle completed over predictions.
         if (ball === 1 && over > 0) {
             const settlement = await settleCompletedPredictions(
                 match._id,
@@ -132,6 +169,9 @@ const generateBall = async () => {
             "Ball simulation error:",
             error.message
         );
+
+    } finally {
+        generatingBall = false;
     }
 };
 
@@ -151,4 +191,6 @@ const startSimulator = () => {
 };
 
 module.exports = startSimulator;
+
+
 
